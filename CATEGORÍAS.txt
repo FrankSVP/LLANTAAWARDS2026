@@ -3,18 +3,28 @@ CATEGORIAS Y NOMINACIONES DE LOS LLANTA AWARDS
 
 1. EL MÁS AFERRADO A LA PROGRAMACIÓN TRADICIONAL
   - MiduDev
-
+  - sofidev
+  - nicktrabajador
+  
 2. EL QUE SE FUE A LA NUBE
   - YOECODE
 
 3. MEJOR MODELO DE IA
   - GPT Astra 6
+  - Claude Fable 5.2
+  - deepseek 4.1 flash
 
 4. PROGRAMADOR  REVELACIÓN
 
 5. PEOR VIDEO DEL CANAL
+  - ¿CÓMO HACER UNA API REST? 
+  - ¿EL INGENIERO DE SISTEMAS ARREGLA COMPUTADORAS?
+  - CURSO DE PROGRAMACIÓN FUNCIONAL EN JAVA
 
 6. MEJOR VIDEO DEL CANAL
+  - EL ÉXITO Y CAÍDA DE LA PROGRAMACIÓN
+  - ¿LA I.A. ACABÓ CON LOS FRAMEWORKS DE JAVASCRIPT?
+  -
 
 7. INVITADO O INVITADA DEL AÑO
 
@@ -23,6 +33,7 @@ CATEGORIAS Y NOMINACIONES DE LOS LLANTA AWARDS
 9. EL PEOR VENDE HUMO
 
 10. MEJOR CRUD DEL CANAL
+  - mejor?? son una mierdaaa!!
 
 11. EL VIBECODER DEL AÑO
   - Gentleman programming
@@ -30,32 +41,50 @@ CATEGORIAS Y NOMINACIONES DE LOS LLANTA AWARDS
 12. PROYECTO MÁS CREATIVO DEL CANAL
 
 13. PROYECTO MÁS ABURRIDOP CEL CANAL
+  - notas tipo posit
 
 14. MEJOR VENDE HUMO DE IA
+  - Alvaro Felipe el de edteam
+  - Freddy Vega
+  - Dario Amodei
 
 15. AUTOMATIZADOR DEL AÑO
   - MiduDev
+  - Pildoras de programación
+
 
 16. PROGRAMADOR GUAPO
+  - Pildoras de programación
+
 
 17. DONADOR DEL AÑO DEL CANAL
+  - rorschach1872
 
 18. EL MÁS LLORÓN POR LA IA
+    - sin rueda tecnologica
 
 19. EL MÁS GUAPO DE LA COMUNIDAD
 
 20. EL LENGUAJE DE PROGRAMACIÓN REVELACIÓN
+  - rust
+  - typescript
+  - go
 
 21. EL LENGUAJE DECEPCIÓN DEL AÑO
+  - php (no esperaba nada y aun asi me decepciona )
+  - javascript
+  - python
 
 22. EL MEJOR ESCÁNDALO DE LA PROGRAMACIÓN
-
+  - 
 23. EL MÁS POLÍGAMO DE LA PROGRAMACIÓN
 
 24. MEJOR FRAMEWORK DEL AÑO
+  - laravel rust 
 
 25. EL CAMBIO MÁS RADICAL DE LA PROGRAMACIÓN
-  -NickTrabajador
+  - NickTrabajador
+  - hdeleon (de programador a vende cursos)
 
 26. La Peor Falla de la programación
   - PHP
@@ -63,8 +92,11 @@ CATEGORIAS Y NOMINACIONES DE LOS LLANTA AWARDS
 27. Programadores que ya no programan
 
 28. Mejor Clon con I.A.
+  - midulive
+  
 
 29. Academia de Programación en más decadencia
+  - sin rueda tecnologica
 
 30. Mejor CEO del año
 
