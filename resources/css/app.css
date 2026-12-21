@@ -1,0 +1,518 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../js/**/*.{ts,tsx}';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+
+    --color-gold: #f5c451;
+    --color-gold-bright: #ffd970;
+    --color-gold-ink: #211703;
+
+    --animate-fade-up: fade-up 0.5s ease-out both;
+    --animate-pop: pop 0.35s ease-out both;
+    --animate-confetti-fall: confetti-fall 2.6s linear forwards;
+    --animate-pulse-soft: pulse-soft 2s ease-in-out infinite;
+
+    @keyframes fade-up {
+        from {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes pop {
+        0% {
+            opacity: 0;
+            transform: scale(0.85);
+        }
+        70% {
+            transform: scale(1.04);
+        }
+        100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    @keyframes confetti-fall {
+        0% {
+            opacity: 1;
+            transform: translate3d(0, -10vh, 0) rotate(0deg);
+        }
+        100% {
+            opacity: 0;
+            transform: translate3d(var(--confetti-drift, 0px), 105vh, 0) rotate(720deg);
+        }
+    }
+
+    @keyframes pulse-soft {
+        0%,
+        100% {
+            opacity: 1;
+        }
+        50% {
+            opacity: 0.45;
+        }
+    }
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        color-scheme: dark;
+        background: #020202;
+    }
+
+    body {
+        background-color: #020202;
+        background-image: radial-gradient(55rem 34rem at 50% 0%, rgba(245, 196, 81, 0.06), transparent 65%);
+        background-attachment: fixed;
+    }
+
+    ::selection {
+        background-color: rgba(245, 196, 81, 0.35);
+        color: #ffffff;
+    }
+}
+
+@layer components {
+    /* ---- Shared surfaces ---- */
+
+    .surface {
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 1rem;
+        background: rgba(255, 255, 255, 0.03);
+    }
+
+    .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.25rem 0.75rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 9999px;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.75rem;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .label-caps {
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 0.6875rem;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+    }
+
+    /* ---- Buttons ---- */
+
+    .btn {
+        display: inline-flex;
+        height: 2.75rem;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0 1.25rem;
+        border-radius: 9999px;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        transition: background 200ms ease, border-color 200ms ease, color 200ms ease, transform 200ms ease;
+    }
+
+    .btn:disabled {
+        cursor: not-allowed;
+        opacity: 0.45;
+    }
+
+    .btn-primary {
+        background: #f5c451;
+        color: #211703;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+        background: #ffd970;
+        transform: translateY(-1px);
+    }
+
+    .btn-primary:active:not(:disabled) {
+        transform: translateY(0);
+    }
+
+    .btn-ghost {
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: rgba(255, 255, 255, 0.75);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+        border-color: rgba(245, 196, 81, 0.5);
+        color: #f5c451;
+    }
+
+    /* ---- Candidate roulette (3+ nominations) ---- */
+
+    .roulette-wrap {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .candidate-roulette {
+        --roulette-radius-current: var(--roulette-radius);
+        position: relative;
+        height: 22.5rem;
+        margin-top: 0.25rem;
+        overflow: hidden;
+        perspective: 70rem;
+        perspective-origin: 50% 44%;
+        cursor: grab;
+        touch-action: pan-y;
+        user-select: none;
+        outline: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .candidate-roulette:active {
+        cursor: grabbing;
+    }
+
+    .candidate-roulette:focus-visible {
+        border-radius: 1.5rem;
+        box-shadow: inset 0 0 0 1px rgba(245, 196, 81, 0.35);
+    }
+
+    .roulette-spotlight {
+        position: absolute;
+        z-index: 0;
+        top: -1rem;
+        left: 50%;
+        width: 24rem;
+        height: 23rem;
+        pointer-events: none;
+        background: radial-gradient(ellipse at 50% 58%, rgba(255, 224, 146, 0.1), transparent 66%);
+        transform: translateX(-50%);
+        filter: blur(5px);
+    }
+
+    .roulette-pointer {
+        position: absolute;
+        z-index: 7;
+        top: 1.75rem;
+        left: 50%;
+        width: 1.5rem;
+        height: 2rem;
+        pointer-events: none;
+        transform: translateX(-50%);
+        filter: drop-shadow(0 0 6px rgba(245, 196, 81, 0.5));
+    }
+
+    .roulette-pointer::before {
+        position: absolute;
+        top: -0.45rem;
+        left: 50%;
+        width: 0.65rem;
+        height: 0.65rem;
+        content: '';
+        border: 1px solid #f5c451;
+        border-radius: 9999px;
+        background: #fff0bc;
+        transform: translateX(-50%);
+    }
+
+    .roulette-pointer span {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-top: 0.9rem solid #f5c451;
+        border-right: 0.5rem solid transparent;
+        border-left: 0.5rem solid transparent;
+        transform: translateX(-50%);
+    }
+
+    .roulette-ring {
+        position: absolute;
+        z-index: 3;
+        inset: 0;
+        transform-style: preserve-3d;
+        transition: transform 850ms cubic-bezier(0.2, 0.75, 0.25, 1);
+        will-change: transform;
+    }
+
+    .candidate-roulette.is-dragging .roulette-ring {
+        transition: none;
+    }
+
+    .roulette-candidate {
+        position: absolute;
+        top: 48%;
+        left: 50%;
+        display: flex;
+        width: 12rem;
+        height: 15rem;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        padding: 1.35rem 1rem 1.1rem;
+        border-radius: 1.25rem;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
+        opacity: 0.55;
+        filter: brightness(0.72) saturate(0.75);
+        backface-visibility: visible;
+        transform-style: preserve-3d;
+        transition:
+            transform 850ms cubic-bezier(0.2, 0.75, 0.25, 1),
+            opacity 350ms ease,
+            filter 350ms ease,
+            box-shadow 350ms ease;
+    }
+
+    .candidate-roulette.is-dragging .roulette-candidate {
+        transition: none;
+    }
+
+    .roulette-candidate.is-active {
+        opacity: 1;
+        filter: none;
+        box-shadow:
+            0 0 0 1px rgba(245, 196, 81, 0.8),
+            0 20px 45px rgba(0, 0, 0, 0.7);
+    }
+
+    .roulette-candidate.is-selected {
+        background: linear-gradient(180deg, rgba(245, 196, 81, 0.09), rgba(255, 255, 255, 0.01));
+    }
+
+    .roulette-candidate:disabled {
+        cursor: default;
+    }
+
+    .roulette-candidate-number,
+    .pick-number {
+        color: rgba(245, 196, 81, 0.55);
+        font-family: var(--font-display);
+        font-size: 0.75rem;
+        font-style: italic;
+        letter-spacing: 0.08em;
+    }
+
+    .roulette-candidate-number {
+        position: absolute;
+        top: 0.65rem;
+        left: 0.8rem;
+    }
+
+    .roulette-candidate.is-selected::after,
+    .candidate-pick.is-selected::after {
+        position: absolute;
+        top: 0.55rem;
+        right: 0.6rem;
+        display: grid;
+        width: 1.35rem;
+        height: 1.35rem;
+        content: '✓';
+        place-items: center;
+        border-radius: 9999px;
+        background: #f5c451;
+        color: #211703;
+        font-size: 0.75rem;
+        font-weight: 900;
+    }
+
+    .roulette-candidate-image,
+    .candidate-pick-image {
+        position: relative;
+        display: block;
+        flex-shrink: 0;
+        overflow: hidden;
+        border: 1px solid rgba(245, 196, 81, 0.3);
+        border-radius: 9999px;
+        background: radial-gradient(circle at 35% 25%, #241f14, #090909 72%);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+    }
+
+    .roulette-candidate-image {
+        width: 8.5rem;
+        height: 8.5rem;
+    }
+
+    .candidate-pick-image {
+        width: 7.5rem;
+        height: 7.5rem;
+    }
+
+    .roulette-candidate-image img,
+    .candidate-pick-image img {
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+
+    .roulette-candidate-name,
+    .candidate-pick-name {
+        color: #fff;
+        font-weight: 600;
+        text-align: center;
+    }
+
+    .roulette-candidate-name {
+        position: relative;
+        display: -webkit-box;
+        min-height: 2.25rem;
+        margin-top: 0.75rem;
+        overflow: hidden;
+        font-size: 0.95rem;
+        line-height: 1.15rem;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+    }
+
+    .candidate-pick-name {
+        display: -webkit-box;
+        margin-top: 1rem;
+        overflow: hidden;
+        font-size: 0.9rem;
+        line-height: 1.25rem;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+    }
+
+    /* ---- Two-candidate pick layout ---- */
+
+    .candidate-pick {
+        position: relative;
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        padding: 1.5rem 1rem 1.25rem;
+        border-radius: 1.5rem;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
+        opacity: 0.75;
+        transition: opacity 200ms ease, box-shadow 200ms ease, background 200ms ease;
+    }
+
+    .candidate-pick:hover:not(:disabled) {
+        opacity: 1;
+    }
+
+    .candidate-pick:disabled {
+        cursor: default;
+    }
+
+    .candidate-pick.is-selected {
+        opacity: 1;
+        background: linear-gradient(180deg, rgba(245, 196, 81, 0.09), rgba(255, 255, 255, 0.01));
+        box-shadow:
+            0 0 0 1px rgba(245, 196, 81, 0.8),
+            0 20px 45px rgba(0, 0, 0, 0.7);
+    }
+
+    /* ---- Roulette controls ---- */
+
+    .roulette-control {
+        display: grid;
+        width: 3rem;
+        height: 3rem;
+        flex-shrink: 0;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 9999px;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 1.2rem;
+        transition: background 200ms ease, border-color 200ms ease, color 200ms ease;
+    }
+
+    .roulette-control:hover:not(:disabled) {
+        border-color: rgba(245, 196, 81, 0.6);
+        color: #f5c451;
+    }
+
+    .roulette-control:disabled {
+        cursor: not-allowed;
+        opacity: 0.3;
+    }
+
+    @media (min-width: 640px) {
+        .candidate-roulette {
+            --roulette-radius-current: var(--roulette-radius-desktop);
+            height: 21.5rem;
+            margin-top: 0;
+            perspective: 85rem;
+        }
+
+        .roulette-pointer {
+            top: 1.5rem;
+        }
+
+        .roulette-candidate {
+            top: 48%;
+            width: 15rem;
+            height: 17.5rem;
+            padding: 1.5rem 1.25rem 1.25rem;
+            border-radius: 1.5rem;
+        }
+
+        .roulette-candidate-number,
+        .pick-number {
+            font-size: 0.85rem;
+        }
+
+        .roulette-candidate-image {
+            width: 11rem;
+            height: 11rem;
+        }
+
+        .roulette-candidate-name {
+            min-height: 2.8rem;
+            margin-top: 1rem;
+            font-size: 1.15rem;
+            line-height: 1.4rem;
+        }
+
+        .candidate-pick {
+            padding: 1.75rem 1.25rem 1.5rem;
+        }
+
+        .candidate-pick-image {
+            width: 10.5rem;
+            height: 10.5rem;
+        }
+
+        .candidate-pick-name {
+            font-size: 1rem;
+        }
+    }
+
+    @media (max-width: 380px) {
+        .roulette-control {
+            width: 2.65rem;
+            height: 2.65rem;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .roulette-ring {
+            transition-duration: 120ms;
+        }
+
+        .roulette-candidate,
+        .roulette-control {
+            transition-duration: 0.01ms;
+        }
+    }
+}
